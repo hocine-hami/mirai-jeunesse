@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier – Mirai Jeunesse</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-main: #4e86ff;
+      --blue-dark: #1e3a8a;
+      --blue-light: #eaf1ff;
+      --black: #000;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #1e293b;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(78,134,255,0.95);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 7rem 2rem 4rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: black;
+      margin-bottom: 3rem;
+    }
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* EVENTS */
+    .events {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .event {
+      background: var(--blue-light);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .event h3 { color: var(--blue-dark); }
+
+    .event .date {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .buttons {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .buttons button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 30px;
+      background: var(--blue-main);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      transform: scale(1.05);
+      background: var(--blue-dark);
+    }
+
+    iframe {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .event {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PARTENAIRES */
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 3rem 2rem;
+    }
+
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .partners img {
+      max-width: 180px;
+      max-height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="image_logo.png" alt="Logo Mirai Jeunesse" height="40">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="photo.html">Gallerie photo</a>
+    <a href="about.html">Qui sommes-nous ?</a>
+    <a href="news.html">Actualités</a>
+    <a href="event.html">Calendrier</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <h1>Calendrier des activités</h1>
+  <div class="events" id="events"></div>
+</section>
+
+<footer>
+  <h3>Partenaires</h3>
+  <div class="partners">
+    <img src="partenaire_1.png">
+    <img src="partenaire_2.png">
+    <img src="partenaire_3.png">
+    <img src="partenaire_4.png">
+  </div>
+  <p>© 2026 Mirai Jeunesse</p>
+</footer>
+
+<script>
+  /* AJOUTER UN EVENEMENT ICI = ULTRA SIMPLE */
+  const eventsData = [
+    {
+      title: 'Winter Football Cup - Tournoi de Futsal',
+      date: '16 Février 2026',
+      description: 'Un tournoi de futsal opposant 8 équipes se déroulant sur une journée. Visiteurs tout âge, les joueurs* doivent avoir entre 14-18 ans (1€ de frais d’inscription attendus). Veuillez réserver en cliquant sur l’option que vous cherchez.*Incription a faire par le capitaine de l’équipe, formulaire valable pour toute l’équipe',
+      video: '',
+      reservations: [
+        { label: 'Joueur', url: 'https://forms.gle/BW6oGKznkPNDAEoW7' },
+        { label: 'Visiteur', url: 'https://www.eventbrite.fr/e/1976396742861?aff=oddtdtcreator' }
+      ]
+    },
+    {
+      title: 'Action EHPAD',
+      date: 'Printemps 2026',
+      description: 'Description à venir.',
+      video: '',
+      reservations: [
+        { label: 'Réserver', url: '' }
+      ]
+    }
+  ];
+
+  const container = document.getElementById('events');
+
+  eventsData.forEach(event => {
+    const div = document.createElement('div');
+    div.className = 'event';
+
+    const buttons = event.reservations
+      .map(r => `<button onclick="openForm('${r.url}')">${r.label}</button>`)
+      .join('');
+
+    div.innerHTML = `
+      <div>
+        <h3>${event.title}</h3>
+        <div class="date">${event.date}</div>
+        <p>${event.description}</p>
+        <div class="buttons">${buttons}</div>
+      </div>
+      <iframe src="${event.video}" allowfullscreen></iframe>
+    `;
+
+    container.appendChild(div);
+  });
+
+  function openForm(url) {
+    window.open(url, '_blank');
+  }
+
+</script>
+
+</body>
+</html>

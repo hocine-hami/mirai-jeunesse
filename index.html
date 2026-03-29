@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mirai Jeunesse</title>
+
+  <!-- Google Font dynamique -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-main: #4e86ff;
+      --blue-light: #6fa8ff;
+      --blue-dark: #3b5bdb;
+      --white: #ffffff;
+      --black: #0f172a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(78, 134, 255, 0.95);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: opacity 0.3s;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      margin-left: 1.5rem;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      min-width: 160px;
+      top: 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* HERO PARALLAX */
+    .hero {
+      height: 100vh;
+      background: url('image_arriereplan-index.png') center / cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--blue-dark);
+      background: linear-gradient(90deg, var(--blue-dark), #6fa8ff, var(--blue-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: shine 3s linear infinite, fadeUp 1s ease forwards;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #1e293b;
+      font-weight: 500;
+      animation: fadeUp 1.4s ease forwards;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      color: var(--blue-dark);
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    /* ACTUALITÉS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background: var(--blue-light);
+      height: 180px;
+      border-radius: 12px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    /* QUI SOMMES-NOUS */
+    .about {
+      background: url('image_quisommesnous.png') center / cover fixed;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border: 2px solid var(--white);
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+      text-align: center;
+      margin:auto ;
+      justify-content:flex-start ;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--blue-dark);
+      border-color: #ffffff;
+      text-align: center;
+    }
+
+    .btn-primary:hover {
+      background: #eaf1ff;
+      color: var(--blue-dark);
+    }
+
+    .btn:hover {
+      background: var(--white);
+      color: var(--blue-dark);
+    }
+
+    /* GALERIE */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    /* INTERESSE */
+    .cta {
+      background: var(--blue-dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    /* PARTENAIRES */
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 3rem 2rem;
+    }
+
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .partners img {
+      max-width: 180px;
+      max-height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes shine {
+      to {
+        background-position: 200% center;
+      }
+    }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+      }
+      nav {
+        margin-top: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="image_logo.png" alt="Logo Mirai Jeunesse" height="40">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="photo.html">Gallerie photo</a>
+    <a href="about.html">Qui sommes-nous ?</a>
+    <a href="news.html">Actualités</a>
+    <a href="event.html">Calendrier</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Bienvenue sur le site officiel<br>de Mirai Jeunesse</h1>
+    <p>Consultez ici les informations et contenus au sujet de notre association et de tout ce que l'on propose.</p>
+  </div>
+</section>
+
+<section style="background:#eaf1ff;">
+  <h2 class="section-title">Actualités</h2>
+  <p style="text-align:center; max-width:700px; margin:0 auto 2.5rem; color:#1e293b;">
+    Suivez toutes les dernières informations, annonces et temps forts de Mirai Jeunesse.
+  </p>
+  <div style="text-align:center;">
+    <a href="news.html" class="btn" style="border-color: var(--blue-dark); color: var(--blue-dark);">
+      Voir toutes les actualités
+    </a>
+  </div>
+</section>
+
+<section class="about" style="background: var(--blue-dark);">
+  <h2 class="section-title" style="color:#000000;">Découvrez notre association</h2>
+  <p>
+    Notre association est composée de membres engagés qui œuvrent ensemble autour de valeurs communes. Nous proposons des activités pour les jeunes tourquennois de tout âge, du jeu de société au sport en passant par les jeux vidéo, nous souhaitons explorer toutes les possibilités de l'engagement.
+  </p>
+  <a href="about.html" class="btn btn-primary">En savoir plus</a>
+</section>
+
+<section>
+  <h2 class="section-title">Galerie photo</h2>
+  <p style="text-align:center; max-width:700px; margin:0 auto 3rem; color:#1e293b; ">
+    Découvrez en images nos actions, événements et moments forts.
+  </p>
+  <div class="gallery">
+    <img src="photo_1.png" alt="Photo événement 1">
+    <img src="photo_2.png" alt="Photo événement 2">
+    <img src="photo_3.png" alt="Photo événement 3">
+  </div>
+<a href="photo.html" class="btn-primary" style="border-color: var(--blue-dark); color: var(--blue-dark);">Voir plus de photos</a>
+  </div>
+</section>
+
+
+<section class="cta">
+  <h2 class="section-title" style="color:#000000;">Intéressé ?</h2>
+  <p style="max-width:600px; margin:0 auto 2rem;">
+    Vous souhaitez participer à nos activités, assister à nos événements ou soutenir notre association ? Ou bien vous souhaitez vous engager avec nous pour un meilleur futur ?
+  </p>
+  <p>Découvrez nos événements et rejoignez l'aventure.</p>
+  <a href="event.html" class="btn">Évènements à venir</a>
+</section>
+
+<footer>
+  <h3>Partenaires</h3>
+  <div class="partners">
+    <img src="partenaire_1.png" alt="Partenaire 1">
+    <img src="partenaire_2.png" alt="Partenaire 2">
+    <img src="partenaire_3.png" alt="Partenaire 3">
+    <img src="partenaire_4.png" alt="Partenaire 4">
+  </div>
+  <p>© 2026 Mirai Jeunesse — Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

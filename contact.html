@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Mirai Jeunesse</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-main: #4e86ff;
+      --blue-light: #eaf1ff;
+      --blue-dark: #1e3a8a;
+      --white: #ffffff;
+      --black: #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(78, 134, 255, 0.95);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: opacity 0.3s;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      margin-left: 1.5rem;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      min-width: 160px;
+      top: 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+    /* DROPDOWN MENU */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      margin-left: 1.5rem;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      min-width: 160px;
+      top: 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      color: #ffffff;
+      transition: opacity 0.3s;
+    }
+
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: var(--black);
+    }
+
+    .section-desc {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    /* CONTACT FORM */
+    .contact-container {
+      max-width: 900px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    form {
+      background: var(--blue-light);
+      padding: 2rem;
+      border-radius: 12px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1.2rem;
+      border-radius: 8px;
+      border: 1px solid #c7d2fe;
+      font-family: inherit;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      background: var(--blue-dark);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* FAQ */
+    .faq {
+      max-width: 900px;
+      margin: 4rem auto 0;
+    }
+
+    .faq-item {
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #c7d2fe;
+    }
+
+    .faq-question {
+      background: var(--blue-light);
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 1rem 1.2rem;
+      background: white;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    footer {
+      background: black;
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      align-items: center;
+      justify-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .partners img {
+      max-width: 180px;
+      max-height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: 0.3s;
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      .contact-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="image_logo.png" alt="Logo Mirai Jeunesse" height="40">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="photo.html">Gallerie photo</a>
+    <a href="about.html">Qui sommes-nous ?</a>
+    <a href="news.html">Actualités</a>
+    <a href="event.html">Calendrier</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <h1 class="section-title">Contactez-nous</h1>
+  <p class="section-desc">
+    Une question, une proposition ou envie de rejoindre Mirai Jeunesse ?
+    N'hésitez pas à nous contacter via le formulaire ci-dessous.
+  </p>
+
+  <div class="contact-container">
+    <form action="mailto:miraijeunesse@gmail.com" method="post" enctype="text/plain">
+      <label>Nom</label>
+      <input type="text" name="nom" required>
+
+      <label>Email</label>
+      <input type="email" name="email" required>
+
+      <label>Objet</label>
+      <select name="objet" required style="width:100%; padding:0.8rem; margin-bottom:1.2rem; border-radius:8px; border:1px solid #c7d2fe; font-family:inherit;">
+        <option value="">-- Sélectionnez un objet --</option>
+        <option value="integration">Demande d'intégration à l'association</option>
+        <option value="autre">Autre demande particulière</option>
+      </select>
+
+      <label>Message</label>
+      <textarea name="message" required></textarea>
+
+      <button type="submit" class="btn">Envoyer le message</button>
+    </form>
+
+    <div>
+      <h2 class="section-title" style="text-align:left; font-size:1.5rem;">Informations</h2>
+      <p>Email : miraijeunesse@gmail.com</p>
+      <p>Réseaux sociaux : Instagram, Facebook, X, TikTok</p>
+      <p>100 Rue de Lille, 59200 Tourcoing</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f4f7ff;">
+  <h2 class="section-title">FAQ</h2>
+  <p class="section-desc">Trouvez la réponse à votre question dans cette foire au questions.</p>
+
+  <div class="faq">
+    <div class="faq-item">
+      <div class="faq-question">Comment rejoindre l'association ?</div>
+      <div class="faq-answer">Vous pouvez nous contacter via le formulaire ou participer à nos événements ouverts.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">L'adhésion est-elle payante ?</div>
+      <div class="faq-answer">Non ! Les activités que nous proposons sont en grande partie gratuites (sauf rares exceptions, veuillez vous renseigner)</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Puis-je devenir bénévole ?</div>
+      <div class="faq-answer">Bien que pour le moment, nous ne comptons pas recruter, vous pouvez soumettre votre candidature pour une éventuelle campagne de recrutement pour bénévole et/ou autre poste.
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Allez vous proposez des actions sur d'autres villes que Tourcoing ?</div>
+      <div class="faq-answer">A l'heure actuelle, nous concentrons nos activités sur la ville de Tourcoing. Cela peut varier à l'avenir, suite à de probables annonces.</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>Partenaires</h3>
+  <div class="partners">
+    <img src="partenaire_1.png" alt="Partenaire 1">
+    <img src="partenaire_2.png" alt="Partenaire 2">
+    <img src="partenaire_3.png" alt="Partenaire 3">
+    <img src="partenaire_4.png" alt="Partenaire 4">
+  </div>
+  <p>© 2026 Mirai Jeunesse — Tous droits réservés</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(item => {
+    item.addEventListener('click', () => {
+      item.parentElement.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>

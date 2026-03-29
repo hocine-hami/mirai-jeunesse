@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actualités – Mirai Jeunesse</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-light: #eaf1ff;
+      --blue-dark: #1e3a8a;
+      --black: #000000;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(78, 134, 255, 0.95);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-weight: 500;
+      color: var(--white);
+      transition: opacity 0.3s;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      margin-left: 1.5rem;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      min-width: 160px;
+      top: 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+      margin-left: 1.5rem;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: var(--white);
+      min-width: 160px;
+      top: 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      animation: fadeIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 0.8rem 1rem;
+      color: var(--black);
+      font-size: 0.9rem;
+    }
+
+    .dropdown-content a:hover {
+      background: var(--blue-light);
+      color: var(--white);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 7rem 2rem 4rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--black);
+      margin-bottom: 3rem;
+    }
+
+    /* CARTES ARTICLES */
+    .articles {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .article {
+      background: var(--blue-light);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .article:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .article-banner {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .article-content {
+      padding: 1.5rem;
+    }
+
+    .article-content h3 {
+      color: var(--blue-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .date {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* POPUP */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+
+    .overlay.active { display: flex; }
+
+    .popup {
+      background: white;
+      max-width: 700px;
+      width: 90%;
+      border-radius: 16px;
+      overflow: hidden;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .popup-banner {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .popup-content {
+      padding: 2rem;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    /* PARTENAIRES */
+    footer {
+      background: #000;
+      color: #fff;
+      padding: 3rem 2rem;
+    }
+
+    .partners {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .partners img {
+      max-width: 180px;
+      max-height: 90px;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .partners img:hover {
+      filter: grayscale(0%);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .partners img:hover {
+      filter: grayscale(0);
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="image_logo.png" alt="Logo Mirai Jeunesse" height="40">
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="photo.html">Gallerie photo</a>
+    <a href="about.html">Qui sommes-nous ?</a>
+    <a href="news.html">Actualités</a>
+    <a href="event.html">Calendrier</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <h1>Actualités</h1>
+  <div class="articles" id="articles"></div>
+</section>
+
+<!-- POPUP -->
+<div class="overlay" id="overlay">
+  <div class="close" onclick="closePopup()">✕</div>
+  <div class="popup" id="popup"></div>
+</div>
+
+<footer>
+  <h3>Partenaires</h3>
+  <div class="partners">
+    <img src="partenaire_1.png" alt="Partenaire 1">
+    <img src="partenaire_2.png" alt="Partenaire 2">
+    <img src="partenaire_3.png" alt="Partenaire 3">
+    <img src="partenaire_4.png" alt="Partenaire 4">
+  </div>
+  <p>© 2026 Mirai Jeunesse — Tous droits réservés</p>
+</footer>
+
+<script>
+  /* ARTICLES SIMPLES EN JS – GARANTI FONCTIONNEL */
+
+  const articlesData = [
+    {
+      titre: 'Forum des associations 2025 - un premier succès',
+      date: '9 Septembre 2025',
+      contenu: 'Retour sur notre première intervention, le forum des associations de Tourcoing ! Celui ci a eu lieu au Complexe Sportif Léo Lagrange qui fut fermé pendant plusieurs années pour travaux. Notre équipe sur place a eu la possibilité de promouvoir nos projets et valeurs, de tisser du lien avec d’autres associations. Cela fut très enrichissant, au plaisir de vous revoir durant la prochaine édition !',
+      image: 'news/article1.png'
+    },
+    {
+      titre: 'Rencontre spéciale et conviviale',
+      date: '19 Janvier 2026',
+      contenu: 'Ce dimanche 18 janvier, 3 membres de l’association ont pû partager un moment convivial au P’tit Quinquin de Tourcoing Centre avec Farid Chieb "Farid fennec", président du club de futsal de la ville de Tourcoing (TMF). La discussion du jour : la préparation d’évènement proche en février 2026. Et que de mieux de s’entourer d’un expert en la matière. Nos membres ont apprécié le moment partagé, mêlant ambition, rires et partage. De plus, un de nos membres se révèle être un ancien liscencié du club de futsal, durant son enfance. Suite à ce rendez-vous, une annonce de la part de l’association devrait être attendue dans les jours à venir.',
+      image: 'news/article2.png'
+    },
+  ];
+
+  const container = document.getElementById('articles');
+  const overlay = document.getElementById('overlay');
+  const popup = document.getElementById('popup');
+
+  articlesData.forEach(article => {
+    const card = document.createElement('div');
+    card.className = 'article';
+    card.innerHTML = `
+      <div class="article-banner" style="background-image:url('${article.image}')"></div>
+      <div class="article-content">
+        <h3>${article.titre}</h3>
+        <div class="date">${article.date}</div>
+      </div>
+    `;
+
+    card.onclick = () => openPopup(article);
+    container.appendChild(card);
+  });
+
+  function openPopup(article) {
+    popup.innerHTML = `
+      <div class="popup-banner" style="background-image:url('${article.image}')"></div>
+      <div class="popup-content">
+        <h2>${article.titre}</h2>
+        <p class="date">${article.date}</p>
+        <p>${article.contenu}</p>
+      </div>
+    `;
+    overlay.classList.add('active');
+  }
+
+  function closePopup() {
+    overlay.classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
